@@ -1,0 +1,277 @@
+@baseUrl = https://localhost:7209
+
+# Add the same Authorization header used by the existing WCF clients when required.
+# Replace placeholder JSON objects with payloads matching the legacy DataContract types.
+
+### Liveness
+GET {{baseUrl}}/health
+
+### ServiceCheck
+GET {{baseUrl}}/DRLServiceAPI.svc/ServiceCheck
+
+### SyncDeviceInformation
+POST {{baseUrl}}/DRLServiceAPI.svc/SyncDeviceInformation
+Content-Type: application/json
+
+{
+  "applicationversion": "1.0.0",
+  "devicetoken": "postman-test-token",
+  "deviceuniqueid": "postman-test-device",
+  "iosversion": "17.0",
+  "updatetype": 1,
+  "userid": 123
+}
+
+### TestLogin (use a test account; replace placeholders)
+POST {{baseUrl}}/DRLServiceAPI.svc/TestLogin
+Content-Type: application/json
+
+{
+  "username": "test-user",
+  "pin": "test-pin",
+  "versionnumber": "1.0.0"
+}
+
+### Login (use a test account; replace placeholders)
+POST {{baseUrl}}/DRLServiceAPI.svc/Login
+Content-Type: application/json
+
+{
+  "username": "test-user",
+  "pin": "test-pin",
+  "versionnumber": "1.0.0"
+}
+
+### ForgotPassword
+POST {{baseUrl}}/DRLServiceAPI.svc/ForgotPassword
+Content-Type: application/json
+
+{}
+
+### UserSync
+POST {{baseUrl}}/DRLServiceAPI.svc/UserSync
+Content-Type: application/json
+
+{}
+
+### GetCategory
+POST {{baseUrl}}/DRLServiceAPI.svc/GetCategory
+Content-Type: application/json
+
+{}
+
+### GetBrands
+POST {{baseUrl}}/DRLServiceAPI.svc/GetBrands
+Content-Type: application/json
+
+{}
+
+### GetStyles
+POST {{baseUrl}}/DRLServiceAPI.svc/GetStyles
+Content-Type: application/json
+
+{}
+
+### GetProducts
+POST {{baseUrl}}/DRLServiceAPI.svc/GetProducts
+Content-Type: application/json
+
+{}
+
+### GetNewProductsSRC
+POST {{baseUrl}}/DRLServiceAPI.svc/GetNewProductsSRC
+Content-Type: application/json
+
+{}
+
+### GetProductDetails
+POST {{baseUrl}}/DRLServiceAPI.svc/GetProductDetails
+Content-Type: application/json
+
+{}
+
+### SendProductEmails
+POST {{baseUrl}}/DRLServiceAPI.svc/SendProductEmails
+Content-Type: application/json
+
+{}
+
+### AddEditCustomer
+POST {{baseUrl}}/DRLServiceAPI.svc/AddEditCustomer
+Content-Type: application/json
+
+{}
+
+### AddEditContact
+POST {{baseUrl}}/DRLServiceAPI.svc/AddEditContact
+Content-Type: application/json
+
+{}
+
+### GetCustomer
+POST {{baseUrl}}/DRLServiceAPI.svc/GetCustomer
+Content-Type: application/json
+
+{}
+
+### AddCustomerDocument
+POST {{baseUrl}}/DRLServiceAPI.svc/AddCustomerDocument
+Content-Type: application/json
+
+{}
+
+### AddOrder
+POST {{baseUrl}}/DRLServiceAPI.svc/AddOrder
+Content-Type: application/json
+
+{}
+
+### AddCallActivity
+POST {{baseUrl}}/DRLServiceAPI.svc/AddCallActivity
+Content-Type: application/json
+
+{}
+
+### ChangePin
+POST {{baseUrl}}/DRLServiceAPI.svc/ChangePin
+Content-Type: application/json
+
+{}
+
+### AddRoutes
+POST {{baseUrl}}/DRLServiceAPI.svc/AddRoutes
+Content-Type: application/json
+
+{}
+
+### AddCustomerProduct
+POST {{baseUrl}}/DRLServiceAPI.svc/AddCustomerProduct
+Content-Type: application/json
+
+{}
+
+### MultipartDownload
+POST {{baseUrl}}/DRLServiceAPI.svc/MultipartDownload
+Content-Type: application/json
+
+{}
+
+### MultipartUpload (replace with actual upload content)
+POST {{baseUrl}}/DRLServiceAPI.svc/MultipartUpload
+Content-Type: application/octet-stream
+
+sample upload payload
+
+### NearByCustomer
+POST {{baseUrl}}/DRLServiceAPI.svc/NearByCustomer
+Content-Type: application/json
+
+{}
+
+### GetContent
+POST {{baseUrl}}/DRLServiceAPI.svc/GetContent
+Content-Type: application/json
+
+{}
+
+### WriteFile
+POST {{baseUrl}}/DRLServiceAPI.svc/WriteFile
+Content-Type: application/json
+
+{}
+
+### DeleteCustomerDocument
+POST {{baseUrl}}/DRLServiceAPI.svc/DeleteCustomerDocument
+Content-Type: application/json
+
+{}
+
+### DeleteCallActivity
+POST {{baseUrl}}/DRLServiceAPI.svc/DeleteCallActivity
+Content-Type: application/json
+
+{}
+
+### DeleteRoute
+POST {{baseUrl}}/DRLServiceAPI.svc/DeleteRoute
+Content-Type: application/json
+
+{}
+
+### DeleteCustomerProduct
+POST {{baseUrl}}/DRLServiceAPI.svc/DeleteCustomerProduct
+Content-Type: application/json
+
+{}
+
+### AddUserTaxStatement
+POST {{baseUrl}}/DRLServiceAPI.svc/AddUserTaxStatement
+Content-Type: application/json
+
+{}
+
+### GetDBFile
+POST {{baseUrl}}/DRLServiceAPI.svc/GetDBFile
+Content-Type: application/json
+
+{}
+
+### GetDBFilePath
+POST {{baseUrl}}/DRLServiceAPI.svc/GetDBFilePath
+Content-Type: application/json
+
+{}
+
+### GetCustomerDocumentZIPFile
+POST {{baseUrl}}/DRLServiceAPI.svc/GetCustomerDocumentZIPFile
+Content-Type: application/json
+
+{}
+
+### GetPartialSrcZIPFile
+POST {{baseUrl}}/DRLServiceAPI.svc/GetPartialSrcZIPFile
+Content-Type: application/json
+
+{}
+
+### DeleteUserPartialSyncFile
+POST {{baseUrl}}/DRLServiceAPI.svc/DeleteUserPartialSyncFile
+Content-Type: application/json
+
+{}
+
+### AddOrderHistoryEmail
+POST {{baseUrl}}/DRLServiceAPI.svc/AddOrderHistoryEmail
+Content-Type: application/json
+
+{}
+
+### AddCustomerDistributor
+POST {{baseUrl}}/DRLServiceAPI.svc/AddCustomerDistributor
+Content-Type: application/json
+
+{}
+
+### GetRackPopItem
+POST {{baseUrl}}/DRLServiceAPI.svc/GetRackPopItem
+Content-Type: application/json
+
+{}
+
+### GetAuthorizationCode
+POST {{baseUrl}}/DRLServiceAPI.svc/GetAuthorizationCode
+Content-Type: application/json
+
+{}
+
+### GetPaymentDetail
+POST {{baseUrl}}/DRLServiceAPI.svc/GetPaymentDetail
+Content-Type: application/json
+
+{}
+
+### AddEditFavorite
+POST {{baseUrl}}/DRLServiceAPI.svc/AddEditFavorite
+Content-Type: application/json
+
+[]

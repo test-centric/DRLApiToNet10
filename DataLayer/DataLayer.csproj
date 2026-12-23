@@ -1,0 +1,754 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <Configurations>CD_ROM;Debug;DVD-5;Release;SingleImage</Configurations>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DefineConstants>TRACE;DEBUG;Dev</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DefineConstants>TRACE;Live</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFrameworks>net45;net10.0</TargetFrameworks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="App_GlobalResources\ResMessagesEnglish.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResMessagesEnglish.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AccountClassificationTypeMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ActionHistory.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AppVersion.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditCallActivity.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditContact.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditCustomer.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditCustomerDocument.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditLogin.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditOrder.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditRoute.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AuditUserTax.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\AVPMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\BDMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\BrandStyleMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Calendar.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CallActivity.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CategoryMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CategoryProduct.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CityMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Configuration.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ContactMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ContactTypeMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ContractProgram.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CorporateProgram.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetBrandForDDL_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetCategoryForDDL_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetNewRegisteredCustomer_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetNewVRIPRegisteredCustomer_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetOrderDetailsForService_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetProductCodeByOrderID_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetProductForSelection_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetProductForService_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetStyleForDDL_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_GetTodaysOrder_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CP_ViewListOfCustomers_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerActivityType.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerDistributor.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerDocument.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerDocumentType.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\CustomerProduct.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\DRLRepublicTobacco.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DRLRepublicTobacco.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\DRLRepublicTobacco.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\DRLRepublicTobacco.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DRLRepublicTobacco.edmx</DependentUpon>
+    </Compile>
+    <Compile Update="Model\drl_fn_User_Customer_list_all_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\drl_fn_User_Customer_list_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Favorite.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\genPIN_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Gen_Log.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetBrandsRoleWise_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetBrannds_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCallActivityForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCallActivityForSugar_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCallActivityLogin_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCascadingCustomersByid_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCategoryProductRoleWise_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCatRoleWise_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCity_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetContactData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetContactDetailForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetContractProgramDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCorporateProgramForSugar_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerByid_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDataSqlite_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDetailForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDetailForSugar_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDistributorData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDocsLoginSQLite_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDocsLogin_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDocumentdetailForSugarpagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDocumentetailForSugar_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerDocuments_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerListByUsername_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerMaster_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerOrdersDetailsForUser_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerOrdersForUser_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomerProductData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetCustomersRemoveList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetDeletedCustomerDocumentdetailForSugarpagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetDeletedScheduleRoutesID_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetDescriptionFromRepublicID_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetDistributorCustomerData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetFavorite_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetIPADOrderDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetLnkPopItemData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetLnkRackItemData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetLoginUsers_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetNewFacesheets_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetNoteDetailForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetOrderDetailsForSugarDetails_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetOrderDetailsForSugarDetails_Result1.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetOrderDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetOrdersHistoryEmail_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetParentCustomerDetailForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetPOPCategoryData1_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetPOPCategoryData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetPOPTreeViewData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProductAddionalDocumentLogin_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProductCataLogData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProductRoleLink_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProductsDocuments_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProductsRoleWise_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetProducts_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetPromotionDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRackCategoryDetailDataBySubCategoryId_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRackCategoryDetailData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRackCategoryMasterDataByCategoryId_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRackCategoryMasterData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRackImagesDataBySubCategoryId_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRecordResourceType_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRegions_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetRole_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetScheduleRoutesLogin_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetStates_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetStylesRoleWise_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetStyles_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetSugarScheduleRouteForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetSugarScheduleRouteForSugar_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetSupplyChainData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetSupplyChainForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetSyncRackCategoryMaster_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetTerritory_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetTravelDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetUserCallActivityForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetUserRouteData_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\getUserZRT_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetUser_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetVripDetailsForSugarPagging_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\GetZone_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\InvoiceDetail.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\IPADSyncData.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ListOfAllCustomers_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ListOfAllCustomers_Result1.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\LnkPOPItem.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\LnkRackItem.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\LoginCheck_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\LoginCheck_Result1.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\MapClassification.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\NearbyCustomer_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\NoteMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\OrderDetail.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\OrderHistoryEmail.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\OrderMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\PositionMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ProductAdditionalDocument.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ProductMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ProductRoleLink.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Promotion.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RackCategoryDetail.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RackCategoryMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RackImage.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RankMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RecordResourceType.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RegionMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RoleMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\RouteStation.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SalesDocument.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SalesType.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ScheduleRoute.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SearchForM3Tables_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SplitString_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SPSplitList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SPSplitList_Result1.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetActionHistoryList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SP_DSD_GetCityFromStateId_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetCustomerList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetCustReassignRoles_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetRegionList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetUserListByTerritoryId_New_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetUserListByTerritoryId_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetUserListHierarchy_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_DSD_GetUserList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_helpdiagrams_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_Release_AddAppVersion_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_Release_GetAppVersion_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_Release_GetUserAppVersionList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_Release_UpdateProductionVersion_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\sp_Release_WebLogin_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SquareConfiguration.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\StateMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\StyleMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\SugarUpdated.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Supply_Chain.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\TerritoryMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\TobeCorrected.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\TPTview.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Travel.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\udfKAMCustomerIds_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\udfParentUserTerritoryIds_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UploadSqlLite_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserActivityType.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserApplicationDetail.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserCustomer.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserCustomerList.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserMasterwithSugar.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserOldSQLiteFile.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UsersCustomersList_Result.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserSquare.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\UserTaxStatement.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\vNestedUserTerritoryId.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Vrip.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\vUserCustomer.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\Web_Users.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ZoneMaster.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ZRT.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ZRT1.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+    <Compile Update="Model\ZRTU.cs">
+      <DependentUpon>DRLRepublicTobacco.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="Model\DRLRepublicTobacco.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DRLRepublicTobacco.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Update="Model\DRLRepublicTobacco.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DRLRepublicTobacco.edmx</DependentUpon>
+      <LastGenOutput>DRLRepublicTobacco.Context.cs</LastGenOutput>
+    </None>
+    <None Update="Model\DRLRepublicTobacco.edmx.diagram">
+      <DependentUpon>DRLRepublicTobacco.edmx</DependentUpon>
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Model\DRLRepublicTobacco.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DRLRepublicTobacco.edmx</DependentUpon>
+      <LastGenOutput>DRLRepublicTobacco.cs</LastGenOutput>
+    </None>
+    <None Include="obj\Release\DataLayer.csproj.CopyComplete" />
+    <None Include="obj\Release\DataLayer.csproj.CoreCompileInputs.cache" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="App_GlobalResources\ResMessagesEnglish.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ResMessagesEnglish.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\x64\SQLite.Interop.dll" />
+    <Content Include="bin\Debug\x86\SQLite.Interop.dll" />
+    <Content Include="DBChanges.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Release\" />
+    <Folder Include="DLL\" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net45'">
+    <PackageReference Include="EntityFramework" Version="6.1.3" />
+    <PackageReference Include="HttpMultipartParser" Version="2.1.4" />
+    <PackageReference Include="log4net" Version="2.0.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+    <PackageReference Include="System.Data.SQLite" Version="1.0.101.0" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.101.0" />
+    <PackageReference Include="System.Data.SQLite.EF6" Version="1.0.101.0" />
+    <PackageReference Include="System.Data.SQLite.Linq" Version="1.0.101.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" PrivateAssets="All" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net45'">
+    <Compile Remove="Model\DRLRepublicTobacco.EFCore.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <Compile Remove="Model\DRLRepublicTobacco.Context.cs" />
+    <Compile Remove="Model\DRLRepublicTobacco.Designer.cs" />
+    <Compile Remove="LogFactory.cs" />
+    <Compile Remove="ResponseModel\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Label="Compile items now included by globbing that were not in the original project file">
+    <Compile Remove="ResponseModel\Services\CRM_SetToken.cs" />
+    <Compile Remove="ResponseModel\Services\CRM_Services.cs" />
+    <Compile Remove="ResponseModel\Services\CRM_RouteListService.cs" />
+    <Compile Remove="ResponseModel\Services\CRM_CustomerService.cs" />
+    <Compile Remove="ResponseModel\Services\CRMWebRequest.cs" />
+    <Compile Remove="Model\PopOrder.cs" />
+    <Compile Remove="Model\GetProductsRoleWise1_Result.cs" />
+  </ItemGroup>
+</Project>
