@@ -9,7 +9,7 @@ namespace Common.Extension
 
     public static class StringExtended
     {
-        public static String GetEmptyToNull(this String myString)
+        public static string? GetEmptyToNull(this string myString)
         {
             if (String.IsNullOrEmpty(myString))
                 return null;
@@ -18,7 +18,7 @@ namespace Common.Extension
 
         }
 
-        public static String GetNullToEmpty(this String myString)
+        public static string GetNullToEmpty(this string? myString)
         {
             if (String.IsNullOrEmpty(myString))
                 myString = String.Empty;
@@ -26,7 +26,7 @@ namespace Common.Extension
             return myString;
 
         }
-        public static int ToInt32(this String myString)
+        public static int ToInt32(this string? myString)
         {
             int id = 0;
 
@@ -36,7 +36,7 @@ namespace Common.Extension
             return id;
 
         }
-        public static Int64 ToSugarInt64(this String myString)
+        public static Int64 ToSugarInt64(this string? myString)
         {
             Int64 id = 0;
 
@@ -46,7 +46,7 @@ namespace Common.Extension
             return id;
 
         }
-        public static Int32? ToSugarNullableInt32(this String myString)
+        public static Int32? ToSugarNullableInt32(this string? myString)
         {
             if (!String.IsNullOrEmpty(myString))
             {
@@ -56,7 +56,7 @@ namespace Common.Extension
             }
             return null;
         }
-        public static Int64? ToSugarNullableInt64(this String myString)
+        public static Int64? ToSugarNullableInt64(this string? myString)
         {
             if (!String.IsNullOrEmpty(myString))
             {
@@ -66,14 +66,14 @@ namespace Common.Extension
             }
             return null;
         }
-        public static DateTime? ToDRLDateTime(this String myString)
+        public static DateTime? ToDRLDateTime(this string? myString)
         {
             if (!String.IsNullOrEmpty(myString))
                 return DateTime.ParseExact(myString, "yyyy-MM-dd", new CultureInfo("en-US"));
             else
-                return Common.Library.GetCurrentCSTTime();
+                return null;
         }
-        public static Decimal? ToNullableDecimal(this String myString)
+        public static Decimal? ToNullableDecimal(this string? myString)
         {
             if (!String.IsNullOrEmpty(myString))
             {
@@ -83,7 +83,7 @@ namespace Common.Extension
             }
             return null;
         }
-        public static bool? ToBoolFromYesNo(this String myString)
+        public static bool? ToBoolFromYesNo(this string? myString)
         {
             Boolean val = false;
             if (!String.IsNullOrEmpty(myString))

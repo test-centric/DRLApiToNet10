@@ -17,13 +17,13 @@ namespace Common
         }
 
         [JsonProperty("data")]
-        public T Data { get; set; }
+        public T? Data { get; set; }
 
         [JsonIgnore]
-        private Error _error { get; set; }
+        private Error? _error { get; set; }
 
         [JsonProperty("error")]
-        public Error Error
+        public Error? Error
         {
             get { return _error; }
             set { _error = value; }
@@ -31,23 +31,25 @@ namespace Common
         [JsonIgnore]
         public bool IsSuccess { get; set; }
 
+        [JsonIgnore]
+        public Exception? exception { get; set; }
     }
 
     public class Error
     {
         [JsonIgnore]
-        private string _userMessage = string.Empty;
+        private string? _userMessage = string.Empty;
 
         [JsonProperty("usermessage")]
-        public string UserMessage { get { return _userMessage; } set { _userMessage = value; } }
+        public string UserMessage { get { return _userMessage ?? string.Empty; } set { _userMessage = value; } }
 
         [JsonIgnore]
-        private string _internalMessage = string.Empty;
+        private string? _internalMessage = string.Empty;
 
         [JsonProperty("internalmessage")]
-        public string InternalMessage { get { return _internalMessage; } set { _internalMessage = value; } }
+        public string InternalMessage { get { return _internalMessage ?? string.Empty; } set { _internalMessage = value; } }
 
         [JsonIgnore]
-        public Exception exception { get; set; }
+        public Exception? exception { get; set; }
     }
 }

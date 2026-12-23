@@ -20,8 +20,8 @@ namespace Common
         public const string CustomerDocument = "CustomerDocument";
         public const string Contact = "Contact";
         public const string Note = "Note";
-
     }
+
     public class RoleName
     {
         public const string Administrator = "Administrator";
@@ -29,16 +29,6 @@ namespace Common
 
     public static class Constants
     {
-        #region "For Pushnotification"
-        public static string PushNotificationCertificatePath { get; set; }
-        public static string PushNotificationCertificatePassword { get; set; }
-        public static string PushNotificationMessage { get; set; }
-
-        public static string IPadApp { get; set; }
-        #endregion "For Pushnotification"
-
-        public static string WebServiceUrl { get; set; }
-        public static int WebRequestLength { get; set; }
     }
 
     public class RackDetails

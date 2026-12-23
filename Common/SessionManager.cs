@@ -1,25 +1,7 @@
 ﻿namespace Common
 {
-    public class SessionManager
+    public class SessionManager : ISessionManager
     {
-        #region Initialization
-
-        private SessionManager() { }
-        private static readonly SessionManager _instance = new SessionManager();
-
-        #endregion
-
-        #region Proprety
-
-        public static SessionManager Instance { get { return _instance; } }
-        public int CurrentSessionTimeout
-        {
-            get
-            {
-                return 20;
-            }
-        }
-
-        #endregion
+        public int CurrentSessionTimeout => 20;
     }
 }
