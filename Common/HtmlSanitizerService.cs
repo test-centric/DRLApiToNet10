@@ -20,6 +20,13 @@ namespace Common
             return _sanitizer.Sanitize(inputText);
         }
 
+        /// <summary>
+        /// Returns input text unchanged.
+        /// </summary>
+        /// <remarks>
+        /// Legacy behavior: HTML encoding was commented out in original code (558a2d7).
+        /// Name is historical — use <see cref="GetSafeHtml"/> for actual HTML sanitization.
+        /// </remarks>
         public string GetSafeText(string? inputText)
         {
             return inputText ?? string.Empty;

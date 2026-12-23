@@ -29,7 +29,13 @@ namespace Common
         [JsonProperty("platform")]
         public string Platform { get; }
 
-        // Compatibility fallback: produces exactly today's hardcoded values.
+        /// <summary>
+        /// Creates token provider with legacy hardcoded defaults.
+        /// </summary>
+        /// <remarks>
+        /// Legacy defaults: password, sugar, "", softwebservice, Password1, softweb.
+        /// Prefer the IAppSettings overload for production use.
+        /// </remarks>
         public CrmTokenProvider()
         {
             GrantType = "password";

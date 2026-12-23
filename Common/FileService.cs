@@ -7,9 +7,14 @@ namespace Common
     {
         public string? GetTemplate(string? path)
         {
+            if (string.IsNullOrEmpty(path))
+            {
+                return string.Empty;
+            }
+
             try
             {
-                return File.ReadAllText(path!);
+                return File.ReadAllText(path);
             }
             catch
             {

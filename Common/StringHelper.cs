@@ -16,7 +16,7 @@ namespace Common
 
             CultureInfo cultureInfo = culture ?? Thread.CurrentThread.CurrentCulture;
             TextInfo textInfo = cultureInfo.TextInfo;
-            return textInfo.ToTitleCase(strToConvert.ToLower());
+            return textInfo.ToTitleCase(strToConvert.ToLower(cultureInfo));
         }
 
         /// <summary>

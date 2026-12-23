@@ -15,7 +15,6 @@ namespace Common
             using (smtpClient)
             using (var mailMessage = new MailMessage())
             {
-                bool result = false;
                 try
                 {
                     EmailMessageBuilder.AddRecipients(mailMessage, strTo);
@@ -28,15 +27,13 @@ namespace Common
 
                     mailMessage.From = new MailAddress(smtpSettings.From!);
                     smtpClient.Send(mailMessage);
-                    result = true;
+                    return true;
                 }
-                catch (SmtpException)
+                catch (Exception)
                 {
+                    // Legacy contract (558a2d7): any send failure returns false
+                    return false;
                 }
-                catch (InvalidOperationException)
-                {
-                }
-                return result;
             }
         }
 
@@ -44,7 +41,6 @@ namespace Common
         {
             SmtpClient smtpClient = CreateSmtpClient(smtpSettings);
             var mailMessage = new MailMessage();
-            bool result = false;
             try
             {
                 EmailMessageBuilder.AddRecipients(mailMessage, strTo);
@@ -57,31 +53,24 @@ namespace Common
 
                 mailMessage.From = new MailAddress(smtpSettings.From!);
 
-                // Observe the async send outcome; do not let the error go unobserved.
                 smtpClient.SendCompleted += (sender, e) =>
                 {
-                    var sendError = e.Error;
-                    var cancelled = e.Cancelled;
-                    _ = sendError;
-                    _ = cancelled;
+                    // Legacy fire-and-forget contract: observe but swallow the outcome
+                    var error = e.Error;
+                    _ = error;
                     smtpClient.Dispose();
                     mailMessage.Dispose();
                 };
 
                 smtpClient.SendAsync(mailMessage, null);
-                result = true;
+                return true;
             }
-            catch (SmtpException)
+            catch (Exception)
             {
                 smtpClient.Dispose();
                 mailMessage.Dispose();
+                return false;
             }
-            catch (InvalidOperationException)
-            {
-                smtpClient.Dispose();
-                mailMessage.Dispose();
-            }
-            return result;
         }
 
         public async Task<bool> SendMailAsync(string strTo, string strSubject, string strBody, Attachment[]? objAttachments, SmtpSettings smtpSettings, CancellationToken ct = default)
@@ -92,8 +81,6 @@ namespace Common
             using (smtpClient)
             using (var mailMessage = new MailMessage())
             {
-                EmailMessageBuilder.AddRecipients(mailMessage, strTo);
-
                 mailMessage.IsBodyHtml = true;
                 mailMessage.Body = strBody;
                 mailMessage.Subject = strSubject;
@@ -104,6 +91,7 @@ namespace Common
 
                 try
                 {
+                    EmailMessageBuilder.AddRecipients(mailMessage, strTo);
                     await smtpClient.SendMailAsync(mailMessage, ct).ConfigureAwait(false);
                     return true;
                 }
@@ -112,6 +100,22 @@ namespace Common
                     return false;
                 }
                 catch (InvalidOperationException)
+                {
+                    return false;
+                }
+                catch (FormatException)
+                {
+                    return false;
+                }
+                catch (ArgumentException)
+                {
+                    return false;
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
+                }
+                catch (Exception)
                 {
                     return false;
                 }

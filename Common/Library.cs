@@ -41,6 +41,13 @@
             SRCZIP = 11
         }
 
+        /// <summary>
+        /// Brand and Style classification.
+        /// </summary>
+        /// <remarks>
+        /// Brand and Style share value 1 in original code (558a2d7).
+        /// Preserved for compatibility — do not "fix" to Brand=1, Style=2.
+        /// </remarks>
         public enum BrandStyle
         {
             Brand = 1,
